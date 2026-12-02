@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titre %}{{ titre }} - Diass{% endblock %}
+
+{% block contenu %}
+<header class="en-tete">
+  <div class="container">
+    <h1>{{ titre }}</h1>
+    <p class="lead mb-0">{{ intro }}</p>
+  </div>
+</header>
+
+<div class="container py-5">
+  {% for s in sections %}
+  <div class="row align-items-center g-5 mb-5 {% if not forloop.counter0|divisibleby:2 %}flex-md-row-reverse{% endif %}">
+    {% if s.photo %}
+    <div class="col-md-6"><img src="{{ s.photo.url }}" class="photo-section" alt="{{ s.titre }}"></div>
+    {% endif %}
+    <div class="{% if s.photo %}col-md-6{% else %}col-12{% endif %}">
+      <h2 style="color:var(--terre)">{{ s.titre }}</h2>
+      {{ s.texte|linebreaks }}
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-center text-muted">Aucun contenu pour le moment. Ajoutez-en depuis /admin/.</p>
+  {% endfor %}
+</div>
+{% endblock %}
